@@ -1,0 +1,27 @@
+{
+  "log": { "loglevel": "warning" },
+  "inbounds": [{
+    "port": 8443,
+    "listen": "127.0.0.1",
+    "protocol": "vless",
+    "settings": {
+      "clients": [{
+        "id": "55172eff-3601-444a-aa60-0da908469ba0",
+        "decryption": "none"
+      }],
+      "decryption": "none"
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": { "path": "/ws443" },
+      "security": "tls",
+      "tlsSettings": {
+        "certificates": [{
+          "certificateFile": "/app/cert.pem",
+          "keyFile": "/app/key.pem"
+        }]
+      }
+    }
+  }],
+  "outbounds": [{ "protocol": "freedom", "tag": "direct" }]
+}
